@@ -1,0 +1,1570 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>عالم الأجسام ثلاثية الأبعاد</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;900&family=Cairo:wght@300;400;600;700;900&display=swap');
+
+  :root {
+    --navy: #0a0f2e;
+    --deep: #111638;
+    --card: #161c3a;
+    --accent: #00d4ff;
+    --gold: #ffd166;
+    --coral: #ef476f;
+    --mint: #06d6a0;
+    --purple: #7b5ea7;
+    --text: #e8eaf6;
+    --muted: #7986cb;
+    --border: rgba(0,212,255,0.15);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Cairo', sans-serif;
+    background: var(--navy);
+    color: var(--text);
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+  }
+
+  /* ===== HERO ===== */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    padding: 2rem;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 50% 0%, rgba(0,212,255,0.12) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 40% at 80% 80%, rgba(123,94,167,0.15) 0%, transparent 50%),
+      radial-gradient(ellipse 50% 30% at 20% 70%, rgba(6,214,160,0.08) 0%, transparent 50%);
+    pointer-events: none;
+  }
+
+  .floating-shapes {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+  }
+
+  .shape-float {
+    position: absolute;
+    opacity: 0.06;
+    animation: floatAround 20s infinite ease-in-out;
+  }
+
+  .shape-float:nth-child(1) { top: 10%; right: 5%; animation-delay: 0s; }
+  .shape-float:nth-child(2) { top: 60%; left: 3%; animation-delay: -7s; }
+  .shape-float:nth-child(3) { bottom: 15%; right: 15%; animation-delay: -14s; }
+  .shape-float:nth-child(4) { top: 30%; left: 10%; animation-delay: -3s; }
+
+  @keyframes floatAround {
+    0%, 100% { transform: translate(0,0) rotate(0deg); }
+    25% { transform: translate(20px, -30px) rotate(15deg); }
+    50% { transform: translate(-10px, -50px) rotate(-10deg); }
+    75% { transform: translate(30px, -20px) rotate(20deg); }
+  }
+
+  .hero-badge {
+    display: inline-block;
+    background: rgba(0,212,255,0.1);
+    border: 1px solid rgba(0,212,255,0.3);
+    color: var(--accent);
+    padding: 6px 20px;
+    border-radius: 100px;
+    font-size: 0.85rem;
+    letter-spacing: 2px;
+    margin-bottom: 1.5rem;
+    animation: fadeSlideDown 0.8s ease both;
+  }
+
+  .hero h1 {
+    font-family: 'Tajawal', sans-serif;
+    font-size: clamp(2.5rem, 7vw, 5rem);
+    font-weight: 900;
+    line-height: 1.15;
+    margin-bottom: 1rem;
+    animation: fadeSlideDown 0.8s 0.15s ease both;
+  }
+
+  .hero h1 span {
+    background: linear-gradient(135deg, var(--accent), var(--mint));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .hero p {
+    font-size: 1.15rem;
+    color: var(--muted);
+    max-width: 560px;
+    line-height: 1.8;
+    margin-bottom: 2.5rem;
+    animation: fadeSlideDown 0.8s 0.3s ease both;
+  }
+
+  .nav-pills {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    justify-content: center;
+    animation: fadeSlideDown 0.8s 0.45s ease both;
+  }
+
+  .nav-pill {
+    padding: 12px 28px;
+    border-radius: 50px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    font-family: 'Cairo', sans-serif;
+  }
+
+  .nav-pill.primary {
+    background: linear-gradient(135deg, var(--accent), #0099bb);
+    color: var(--navy);
+  }
+
+  .nav-pill.primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 30px rgba(0,212,255,0.35);
+  }
+
+  .nav-pill.ghost {
+    border: 1.5px solid var(--border);
+    color: var(--text);
+    background: rgba(255,255,255,0.03);
+  }
+
+  .nav-pill.ghost:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    transform: translateY(-3px);
+  }
+
+  @keyframes fadeSlideDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ===== SECTIONS ===== */
+  section {
+    padding: 5rem 1.5rem;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--accent);
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  .section-title {
+    font-family: 'Tajawal', sans-serif;
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    font-weight: 900;
+    margin-bottom: 0.75rem;
+    line-height: 1.2;
+  }
+
+  .section-sub {
+    color: var(--muted);
+    font-size: 1.05rem;
+    line-height: 1.8;
+    max-width: 650px;
+    margin-bottom: 3rem;
+  }
+
+  /* ===== SHAPE CARDS ===== */
+  .shapes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 3rem;
+  }
+
+  .shape-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 2rem 1.5rem;
+    text-align: center;
+    transition: all 0.4s ease;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+  }
+
+  .shape-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--card-accent, var(--accent));
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .shape-card:hover::before { opacity: 1; }
+
+  .shape-card:hover {
+    transform: translateY(-6px);
+    border-color: var(--card-accent, var(--accent));
+    box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+  }
+
+  .shape-card svg {
+    display: block;
+    margin: 0 auto 1.2rem;
+  }
+
+  .shape-card h3 {
+    font-family: 'Tajawal', sans-serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+  }
+
+  .shape-card .formula {
+    font-size: 1.1rem;
+    color: var(--card-accent, var(--accent));
+    font-weight: 700;
+    background: rgba(255,255,255,0.05);
+    padding: 8px 14px;
+    border-radius: 10px;
+    margin-top: 0.8rem;
+    display: inline-block;
+    direction: ltr;
+  }
+
+  .shape-card p {
+    font-size: 0.88rem;
+    color: var(--muted);
+    line-height: 1.6;
+    margin-top: 0.5rem;
+  }
+
+  /* ===== SPHERE SECTION ===== */
+  .sphere-showcase {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 28px;
+    padding: 3rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: center;
+    margin-bottom: 2rem;
+  }
+
+  @media (max-width: 700px) {
+    .sphere-showcase { grid-template-columns: 1fr; padding: 2rem 1.5rem; gap: 2rem; }
+  }
+
+  .sphere-visual {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+  }
+
+  .sphere-3d {
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, rgba(0,212,255,0.9), rgba(0,90,140,0.8) 50%, rgba(0,30,60,0.95));
+    box-shadow:
+      0 0 0 2px rgba(0,212,255,0.2),
+      0 0 60px rgba(0,212,255,0.25),
+      inset -30px -30px 60px rgba(0,0,0,0.5),
+      inset 20px 20px 40px rgba(0,212,255,0.15);
+    position: relative;
+    animation: spherePulse 4s ease-in-out infinite;
+  }
+
+  .sphere-3d::after {
+    content: '';
+    position: absolute;
+    top: 20%; left: 25%;
+    width: 35%; height: 22%;
+    background: radial-gradient(ellipse, rgba(255,255,255,0.5), transparent);
+    border-radius: 50%;
+    transform: rotate(-30deg);
+  }
+
+  @keyframes spherePulse {
+    0%, 100% { transform: scale(1); box-shadow: 0 0 0 2px rgba(0,212,255,0.2), 0 0 60px rgba(0,212,255,0.25), inset -30px -30px 60px rgba(0,0,0,0.5), inset 20px 20px 40px rgba(0,212,255,0.15); }
+    50% { transform: scale(1.04); box-shadow: 0 0 0 2px rgba(0,212,255,0.3), 0 0 90px rgba(0,212,255,0.4), inset -30px -30px 60px rgba(0,0,0,0.5), inset 20px 20px 40px rgba(0,212,255,0.2); }
+  }
+
+  .radius-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--gold);
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+
+  .sphere-formulas {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .formula-card {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 1.5rem;
+    transition: all 0.3s;
+  }
+
+  .formula-card:hover {
+    background: rgba(0,212,255,0.05);
+    border-color: rgba(0,212,255,0.3);
+  }
+
+  .formula-card .fc-label {
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 0.6rem;
+  }
+
+  .formula-card .fc-eq {
+    font-size: 1.6rem;
+    font-weight: 900;
+    font-family: 'Tajawal', sans-serif;
+    direction: ltr;
+    margin-bottom: 0.5rem;
+  }
+
+  .formula-card .fc-desc {
+    font-size: 0.85rem;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  /* ===== INTERACTIVE CALCULATOR ===== */
+  .calc-box {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: 2.5rem;
+  }
+
+  .calc-title {
+    font-family: 'Tajawal', sans-serif;
+    font-size: 1.4rem;
+    font-weight: 800;
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .calc-title .icon {
+    width: 36px; height: 36px;
+    background: linear-gradient(135deg, var(--accent), var(--mint));
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+  }
+
+  .input-row {
+    display: flex;
+    gap: 1rem;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    margin-bottom: 1.5rem;
+  }
+
+  .input-group {
+    flex: 1;
+    min-width: 140px;
+  }
+
+  .input-group label {
+    display: block;
+    font-size: 0.85rem;
+    color: var(--muted);
+    margin-bottom: 6px;
+    font-weight: 600;
+  }
+
+  .input-group input, .input-group select {
+    width: 100%;
+    background: rgba(255,255,255,0.05);
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 16px;
+    color: var(--text);
+    font-size: 1rem;
+    font-family: 'Cairo', sans-serif;
+    transition: border-color 0.3s;
+    outline: none;
+    direction: ltr;
+    text-align: center;
+  }
+
+  .input-group input:focus, .input-group select:focus {
+    border-color: var(--accent);
+  }
+
+  .input-group select option {
+    background: var(--deep);
+  }
+
+  .calc-btn {
+    padding: 13px 32px;
+    background: linear-gradient(135deg, var(--accent), #0099bb);
+    color: var(--navy);
+    border: none;
+    border-radius: 12px;
+    font-size: 1rem;
+    font-weight: 700;
+    font-family: 'Cairo', sans-serif;
+    cursor: pointer;
+    transition: all 0.3s;
+    white-space: nowrap;
+  }
+
+  .calc-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(0,212,255,0.35);
+  }
+
+  .calc-result {
+    background: rgba(0,212,255,0.06);
+    border: 1px solid rgba(0,212,255,0.2);
+    border-radius: 16px;
+    padding: 1.5rem;
+    display: none;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .calc-result.show { display: flex; }
+
+  .result-item {
+    flex: 1;
+    min-width: 160px;
+    text-align: center;
+    padding: 1rem;
+    background: rgba(255,255,255,0.03);
+    border-radius: 12px;
+  }
+
+  .result-item .r-label {
+    font-size: 0.78rem;
+    color: var(--muted);
+    font-weight: 600;
+    letter-spacing: 1px;
+    margin-bottom: 6px;
+  }
+
+  .result-item .r-val {
+    font-size: 1.5rem;
+    font-weight: 900;
+    font-family: 'Tajawal', sans-serif;
+  }
+
+  .result-item .r-unit {
+    font-size: 0.75rem;
+    color: var(--muted);
+  }
+
+  /* ===== COMPOSITE SHAPES ===== */
+  .composite-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 3rem;
+  }
+
+  .composite-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    padding: 2rem;
+    transition: all 0.4s;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .composite-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(0,212,255,0.06), transparent 60%);
+    opacity: 0;
+    transition: opacity 0.3s;
+    pointer-events: none;
+  }
+
+  .composite-card:hover::after { opacity: 1; }
+
+  .composite-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(0,212,255,0.3);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+  }
+
+  .comp-visual {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 1.5rem;
+  }
+
+  .comp-title {
+    font-family: 'Tajawal', sans-serif;
+    font-size: 1.15rem;
+    font-weight: 800;
+    margin-bottom: 0.75rem;
+    color: var(--accent);
+  }
+
+  .comp-steps {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .comp-steps li {
+    font-size: 0.88rem;
+    color: var(--muted);
+    padding: 8px 12px;
+    background: rgba(255,255,255,0.03);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    line-height: 1.5;
+  }
+
+  .comp-steps li::before {
+    content: attr(data-step);
+    min-width: 22px;
+    height: 22px;
+    background: rgba(0,212,255,0.15);
+    color: var(--accent);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+    font-weight: 700;
+  }
+
+  .comp-formula {
+    margin-top: 1rem;
+    padding: 12px;
+    background: rgba(255,209,102,0.08);
+    border: 1px solid rgba(255,209,102,0.2);
+    border-radius: 10px;
+    font-size: 0.9rem;
+    color: var(--gold);
+    font-weight: 700;
+    text-align: center;
+    direction: ltr;
+  }
+
+  /* ===== QUIZ ===== */
+  .quiz-container {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: 2.5rem;
+  }
+
+  .quiz-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 2rem;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .quiz-progress {
+    display: flex;
+    gap: 6px;
+  }
+
+  .q-dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.1);
+    transition: background 0.3s;
+  }
+
+  .q-dot.done { background: var(--mint); }
+  .q-dot.current { background: var(--accent); animation: dotPulse 1s ease-in-out infinite; }
+  .q-dot.wrong { background: var(--coral); }
+
+  @keyframes dotPulse { 0%,100%{transform:scale(1)} 50%{transform:scale(1.4)} }
+
+  .quiz-score {
+    font-size: 0.9rem;
+    color: var(--muted);
+    font-weight: 600;
+  }
+
+  .quiz-score span {
+    color: var(--gold);
+    font-weight: 800;
+  }
+
+  .question-card {
+    display: none;
+  }
+
+  .question-card.active { display: block; }
+
+  .q-num {
+    font-size: 0.8rem;
+    color: var(--muted);
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 0.5rem;
+  }
+
+  .q-text {
+    font-family: 'Tajawal', sans-serif;
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    line-height: 1.5;
+  }
+
+  .q-hint {
+    font-size: 0.85rem;
+    color: var(--muted);
+    margin-bottom: 1.8rem;
+    padding: 8px 14px;
+    background: rgba(255,255,255,0.03);
+    border-radius: 8px;
+    display: inline-block;
+    direction: ltr;
+  }
+
+  .options-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+
+  @media (max-width: 500px) { .options-grid { grid-template-columns: 1fr; } }
+
+  .option-btn {
+    padding: 14px 20px;
+    background: rgba(255,255,255,0.04);
+    border: 1.5px solid var(--border);
+    border-radius: 14px;
+    color: var(--text);
+    font-size: 1rem;
+    font-family: 'Cairo', sans-serif;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+    text-align: center;
+    direction: ltr;
+  }
+
+  .option-btn:hover:not(:disabled) {
+    border-color: var(--accent);
+    background: rgba(0,212,255,0.08);
+    transform: translateY(-2px);
+  }
+
+  .option-btn.correct {
+    border-color: var(--mint);
+    background: rgba(6,214,160,0.15);
+    color: var(--mint);
+  }
+
+  .option-btn.wrong {
+    border-color: var(--coral);
+    background: rgba(239,71,111,0.12);
+    color: var(--coral);
+  }
+
+  .feedback-box {
+    padding: 14px 18px;
+    border-radius: 12px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    margin-bottom: 1.2rem;
+    display: none;
+    line-height: 1.6;
+  }
+
+  .feedback-box.show { display: block; }
+  .feedback-box.correct { background: rgba(6,214,160,0.12); border: 1px solid rgba(6,214,160,0.3); color: var(--mint); }
+  .feedback-box.wrong { background: rgba(239,71,111,0.1); border: 1px solid rgba(239,71,111,0.25); color: var(--coral); }
+
+  .next-btn {
+    padding: 12px 28px;
+    background: var(--accent);
+    color: var(--navy);
+    border: none;
+    border-radius: 12px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    font-family: 'Cairo', sans-serif;
+    cursor: pointer;
+    transition: all 0.3s;
+    display: none;
+  }
+
+  .next-btn.show { display: inline-block; }
+  .next-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(0,212,255,0.35); }
+
+  .quiz-result {
+    text-align: center;
+    padding: 2rem;
+    display: none;
+  }
+
+  .quiz-result.show { display: block; }
+
+  .result-emoji { font-size: 5rem; margin-bottom: 1rem; }
+
+  .result-score {
+    font-family: 'Tajawal', sans-serif;
+    font-size: 3.5rem;
+    font-weight: 900;
+    margin-bottom: 0.5rem;
+  }
+
+  .result-msg {
+    font-size: 1.1rem;
+    color: var(--muted);
+    margin-bottom: 2rem;
+    line-height: 1.7;
+  }
+
+  .restart-btn {
+    padding: 14px 36px;
+    background: linear-gradient(135deg, var(--accent), var(--mint));
+    color: var(--navy);
+    border: none;
+    border-radius: 14px;
+    font-size: 1rem;
+    font-weight: 700;
+    font-family: 'Cairo', sans-serif;
+    cursor: pointer;
+    transition: all 0.3s;
+  }
+
+  .restart-btn:hover { transform: translateY(-3px); box-shadow: 0 12px 30px rgba(0,212,255,0.35); }
+
+  /* ===== DIVIDER ===== */
+  .divider {
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--border), transparent);
+    margin: 1rem 0;
+  }
+
+  /* ===== STICKY NAV ===== */
+  .sticky-nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    background: rgba(10,15,46,0.85);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+    z-index: 100;
+    padding: 0.75rem 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    transform: translateY(-100%);
+    transition: transform 0.4s ease;
+  }
+
+  .sticky-nav.visible { transform: translateY(0); }
+
+  .sticky-logo {
+    font-family: 'Tajawal', sans-serif;
+    font-weight: 900;
+    font-size: 1.1rem;
+    background: linear-gradient(135deg, var(--accent), var(--mint));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .sticky-links {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+
+  .sticky-links a {
+    padding: 6px 16px;
+    border-radius: 100px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--muted);
+    text-decoration: none;
+    transition: all 0.2s;
+    border: 1px solid transparent;
+  }
+
+  .sticky-links a:hover {
+    color: var(--accent);
+    border-color: var(--border);
+    background: rgba(0,212,255,0.05);
+  }
+
+  /* ===== FOOTER ===== */
+  footer {
+    text-align: center;
+    padding: 3rem 1.5rem;
+    color: var(--muted);
+    font-size: 0.85rem;
+    border-top: 1px solid var(--border);
+  }
+
+  /* ===== ANIMATIONS ===== */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* SVG Shapes */
+  .sphere-svg { filter: drop-shadow(0 0 20px rgba(0,212,255,0.4)); }
+</style>
+</head>
+<body>
+
+<!-- Sticky Nav -->
+<nav class="sticky-nav" id="stickyNav">
+  <span class="sticky-logo">الأجسام ثلاثية الأبعاد</span>
+  <div class="sticky-links">
+    <a href="#shapes">الأجسام</a>
+    <a href="#sphere">الكرة</a>
+    <a href="#composite">الأشكال المركبة</a>
+    <a href="#quiz">الاختبار</a>
+  </div>
+</nav>
+
+<!-- Hero -->
+<div class="hero" id="home">
+  <div class="floating-shapes">
+    <svg class="shape-float" width="200" height="200" viewBox="0 0 200 200">
+      <circle cx="100" cy="100" r="80" stroke="#00d4ff" stroke-width="2" fill="none"/>
+    </svg>
+    <svg class="shape-float" width="180" height="180" viewBox="0 0 180 180">
+      <rect x="20" y="20" width="140" height="140" stroke="#06d6a0" stroke-width="2" fill="none"/>
+    </svg>
+    <svg class="shape-float" width="160" height="160" viewBox="0 0 160 160">
+      <polygon points="80,10 150,140 10,140" stroke="#ffd166" stroke-width="2" fill="none"/>
+    </svg>
+    <svg class="shape-float" width="140" height="140" viewBox="0 0 140 140">
+      <ellipse cx="70" cy="70" rx="60" ry="40" stroke="#7b5ea7" stroke-width="2" fill="none"/>
+    </svg>
+  </div>
+
+  <div class="hero-badge">🎓 رياضيات — الصف التاسع</div>
+  <h1>عالم الأجسام<br><span>ثلاثية الأبعاد</span></h1>
+  <p>رحلة تفاعلية تأخذك من الحجوم الأساسية وصولاً إلى الكرة والأشكال المركبة، مع نماذج بصرية وأسئلة تُصحَّح تلقائياً.</p>
+  <div class="nav-pills">
+    <a href="#shapes" class="nav-pill primary">ابدأ الرحلة ⬇</a>
+    <a href="#quiz" class="nav-pill ghost">انتقل للاختبار</a>
+  </div>
+</div>
+
+<!-- Section 1: 3D Shapes -->
+<section id="shapes">
+  <div class="section-label">الجزء الأول</div>
+  <h2 class="section-title reveal">حجوم الأجسام ثلاثية الأبعاد</h2>
+  <p class="section-sub reveal">الحجم هو المقدار الذي يشغله الجسم في الفراغ. كل جسم له قانون مختلف يعتمد على أبعاده.</p>
+
+  <div class="shapes-grid reveal">
+    <div class="shape-card" style="--card-accent: #00d4ff;">
+      <svg width="80" height="80" viewBox="0 0 80 80">
+        <rect x="15" y="15" width="50" height="50" fill="rgba(0,212,255,0.15)" stroke="#00d4ff" stroke-width="2" rx="4"/>
+        <line x1="15" y1="15" x2="5" y2="5" stroke="#00d4ff" stroke-width="1.5" opacity="0.5"/>
+        <line x1="65" y1="15" x2="75" y2="5" stroke="#00d4ff" stroke-width="1.5" opacity="0.5"/>
+        <line x1="65" y1="65" x2="75" y2="55" stroke="#00d4ff" stroke-width="1.5" opacity="0.5"/>
+        <line x1="5" y1="5" x2="75" y2="5" stroke="#00d4ff" stroke-width="1.5" opacity="0.5"/>
+        <line x1="75" y1="5" x2="75" y2="55" stroke="#00d4ff" stroke-width="1.5" opacity="0.5"/>
+      </svg>
+      <h3>المكعب</h3>
+      <p>جميع أضلاعه متساوية الطول</p>
+      <div class="formula">V = a³</div>
+    </div>
+
+    <div class="shape-card" style="--card-accent: #06d6a0;">
+      <svg width="80" height="80" viewBox="0 0 80 80">
+        <rect x="10" y="20" width="55" height="40" fill="rgba(6,214,160,0.15)" stroke="#06d6a0" stroke-width="2" rx="3"/>
+        <line x1="10" y1="20" x2="5" y2="10" stroke="#06d6a0" stroke-width="1.5" opacity="0.5"/>
+        <line x1="65" y1="20" x2="70" y2="10" stroke="#06d6a0" stroke-width="1.5" opacity="0.5"/>
+        <line x1="65" y1="60" x2="70" y2="50" stroke="#06d6a0" stroke-width="1.5" opacity="0.5"/>
+        <line x1="5" y1="10" x2="70" y2="10" stroke="#06d6a0" stroke-width="1.5" opacity="0.5"/>
+        <line x1="70" y1="10" x2="70" y2="50" stroke="#06d6a0" stroke-width="1.5" opacity="0.5"/>
+      </svg>
+      <h3>متوازي المستطيلات</h3>
+      <p>ثلاثة أبعاد مختلفة</p>
+      <div class="formula">V = ط × ع × ار</div>
+    </div>
+
+    <div class="shape-card" style="--card-accent: #ffd166;">
+      <svg width="80" height="80" viewBox="0 0 80 80">
+        <ellipse cx="40" cy="62" rx="28" ry="8" fill="rgba(255,209,102,0.1)" stroke="#ffd166" stroke-width="1.5"/>
+        <ellipse cx="40" cy="22" rx="28" ry="8" fill="rgba(255,209,102,0.15)" stroke="#ffd166" stroke-width="1.5"/>
+        <line x1="12" y1="22" x2="12" y2="62" stroke="#ffd166" stroke-width="1.5"/>
+        <line x1="68" y1="22" x2="68" y2="62" stroke="#ffd166" stroke-width="1.5"/>
+      </svg>
+      <h3>الأسطوانة</h3>
+      <p>قاعدتان دائريتان متوازيتان</p>
+      <div class="formula">V = π r² × h</div>
+    </div>
+
+    <div class="shape-card" style="--card-accent: #ef476f;">
+      <svg width="80" height="80" viewBox="0 0 80 80">
+        <ellipse cx="40" cy="65" rx="28" ry="8" fill="rgba(239,71,111,0.1)" stroke="#ef476f" stroke-width="1.5"/>
+        <line x1="12" y1="65" x2="40" y2="10" stroke="#ef476f" stroke-width="1.5"/>
+        <line x1="68" y1="65" x2="40" y2="10" stroke="#ef476f" stroke-width="1.5"/>
+        <line x1="40" y1="10" x2="40" y2="65" stroke="#ef476f" stroke-width="1" stroke-dasharray="3,2" opacity="0.4"/>
+        <circle cx="40" cy="10" r="3" fill="#ef476f"/>
+      </svg>
+      <h3>المخروط</h3>
+      <p>قاعدة دائرية ورأس مدبب</p>
+      <div class="formula">V = ⅓ π r² × h</div>
+    </div>
+
+    <div class="shape-card" style="--card-accent: #7b5ea7;">
+      <svg width="80" height="80" viewBox="0 0 80 80">
+        <polygon points="40,10 70,65 10,65" fill="rgba(123,94,167,0.15)" stroke="#7b5ea7" stroke-width="1.5"/>
+        <line x1="40" y1="10" x2="55" y2="50" stroke="#7b5ea7" stroke-width="1.5" opacity="0.5"/>
+        <line x1="70" y1="65" x2="55" y2="50" stroke="#7b5ea7" stroke-width="1.5" opacity="0.5"/>
+        <line x1="10" y1="65" x2="55" y2="50" stroke="#7b5ea7" stroke-width="1.5" opacity="0.5"/>
+        <line x1="40" y1="65" x2="55" y2="50" stroke="#7b5ea7" stroke-width="1.5" opacity="0.5" stroke-dasharray="3,2"/>
+      </svg>
+      <h3>الهرم</h3>
+      <p>قاعدة مضلعة وأضلاع جانبية</p>
+      <div class="formula">V = ⅓ × قاعدة × ارتفاع</div>
+    </div>
+
+    <div class="shape-card" style="--card-accent: #00d4ff; --card-accent2: #06d6a0;">
+      <svg width="80" height="80" viewBox="0 0 80 80">
+        <circle cx="40" cy="40" r="30" fill="rgba(0,212,255,0.12)" stroke="#00d4ff" stroke-width="2"/>
+        <ellipse cx="40" cy="40" rx="30" ry="10" fill="none" stroke="#06d6a0" stroke-width="1" stroke-dasharray="3,2" opacity="0.5"/>
+        <line x1="40" y1="40" x2="65" y2="40" stroke="#ffd166" stroke-width="1.5"/>
+        <text x="50" y="37" fill="#ffd166" font-size="9" font-family="Arial">r</text>
+      </svg>
+      <h3>الكرة</h3>
+      <p>مسافة متساوية من المركز لكل نقطة</p>
+      <div class="formula">V = ⁴⁄₃ π r³</div>
+    </div>
+  </div>
+</section>
+
+<!-- Section 2: Sphere Deep Dive -->
+<section id="sphere">
+  <div class="section-label">الجزء الثاني</div>
+  <h2 class="section-title reveal">الكرة — الشكل الأكمل</h2>
+  <p class="section-sub reveal">الكرة هي المجموعة الكاملة من النقاط التي تبعد مسافة واحدة (نصف القطر r) عن نقطة ثابتة تُسمى المركز.</p>
+
+  <div class="sphere-showcase reveal">
+    <div class="sphere-visual">
+      <div class="sphere-3d" id="mainSphere"></div>
+      <div class="radius-label">
+        <svg width="16" height="16" viewBox="0 0 16 16"><line x1="1" y1="8" x2="15" y2="8" stroke="#ffd166" stroke-width="2"/><polygon points="11,4 15,8 11,12" fill="#ffd166"/></svg>
+        نصف القطر: <strong id="radiusDisplay">r = 5</strong> وحدة
+      </div>
+      <input type="range" id="radiusSlider" min="1" max="20" value="5" style="width:180px; accent-color: var(--accent);">
+      <small style="color:var(--muted); font-size:0.8rem;">حرّك المؤشر لتغيير نصف القطر</small>
+    </div>
+
+    <div class="sphere-formulas">
+      <div class="formula-card">
+        <div class="fc-label" style="color: var(--mint);">🔷 مساحة السطح</div>
+        <div class="fc-eq" style="color: var(--mint);">A = 4 π r²</div>
+        <div class="fc-desc">مساحة السطح الخارجي الكامل للكرة. تعادل أربع أضعاف مساحة دائرة نصف قطرها r.</div>
+        <div style="margin-top:10px; padding: 10px; background: rgba(6,214,160,0.08); border-radius:8px; font-size:0.95rem; color: var(--mint); font-weight:700;" id="surfaceResult">A = 4 × π × 5² = 314.16 وحدة²</div>
+      </div>
+
+      <div class="formula-card">
+        <div class="fc-label" style="color: var(--accent);">🔵 الحجم</div>
+        <div class="fc-eq" style="color: var(--accent);">V = ⁴⁄₃ π r³</div>
+        <div class="fc-desc">الحجم الكامل لداخل الكرة. يزداد بشكل مكعبي مع زيادة نصف القطر.</div>
+        <div style="margin-top:10px; padding: 10px; background: rgba(0,212,255,0.08); border-radius:8px; font-size:0.95rem; color: var(--accent); font-weight:700;" id="volumeResult">V = 4/3 × π × 5³ = 523.60 وحدة³</div>
+      </div>
+
+      <div class="formula-card">
+        <div class="fc-label" style="color: var(--gold);">🟡 نصف الكرة</div>
+        <div class="fc-eq" style="color: var(--gold);">V = ²⁄₃ π r³</div>
+        <div class="fc-desc">نصف حجم الكرة الكاملة بالضبط. ومساحة سطحه = 3 π r² (القُبة + القاعدة).</div>
+        <div style="margin-top:10px; padding: 10px; background: rgba(255,209,102,0.08); border-radius:8px; font-size:0.95rem; color: var(--gold); font-weight:700;" id="halfResult">V نصف الكرة = 2/3 × π × 5³ = 261.80 وحدة³</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Calculator -->
+  <div class="calc-box reveal">
+    <div class="calc-title">
+      <div class="icon">🧮</div>
+      حاسبة الكرة التفاعلية
+    </div>
+    <div class="input-row">
+      <div class="input-group">
+        <label>نصف القطر (r)</label>
+        <input type="number" id="calcR" placeholder="أدخل r" min="0" step="0.1">
+      </div>
+      <div class="input-group">
+        <label>وحدة القياس</label>
+        <select id="calcUnit">
+          <option value="cm">سم</option>
+          <option value="m">متر</option>
+          <option value="mm">مم</option>
+        </select>
+      </div>
+      <button class="calc-btn" onclick="calculate()">احسب ✓</button>
+    </div>
+    <div class="calc-result" id="calcResult">
+      <div class="result-item">
+        <div class="r-label">مساحة السطح</div>
+        <div class="r-val" id="res-surface" style="color:var(--mint);">—</div>
+        <div class="r-unit" id="res-surface-u">—</div>
+      </div>
+      <div class="result-item">
+        <div class="r-label">حجم الكرة الكاملة</div>
+        <div class="r-val" id="res-vol" style="color:var(--accent);">—</div>
+        <div class="r-unit" id="res-vol-u">—</div>
+      </div>
+      <div class="result-item">
+        <div class="r-label">حجم نصف الكرة</div>
+        <div class="r-val" id="res-half" style="color:var(--gold);">—</div>
+        <div class="r-unit" id="res-half-u">—</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Section 3: Composite -->
+<section id="composite">
+  <div class="section-label">الجزء الثالث</div>
+  <h2 class="section-title reveal">الأشكال المركبة</h2>
+  <p class="section-sub reveal">الأشكال المركبة تتكوّن من جسمين أو أكثر مجموعَين أو مطروح أحدهما من الآخر. المفتاح هو تحديد الأجزاء أولاً ثم جمعها أو طرحها.</p>
+
+  <div class="composite-grid reveal">
+    <!-- Shape 1: Cylinder + Hemisphere -->
+    <div class="composite-card">
+      <div class="comp-visual">
+        <svg width="140" height="160" viewBox="0 0 140 160">
+          <!-- Cylinder body -->
+          <ellipse cx="70" cy="120" rx="45" ry="12" fill="rgba(255,209,102,0.15)" stroke="#ffd166" stroke-width="1.5"/>
+          <rect x="25" y="60" width="90" height="60" fill="rgba(255,209,102,0.08)" stroke="#ffd166" stroke-width="1.5"/>
+          <ellipse cx="70" cy="60" rx="45" ry="12" fill="rgba(255,209,102,0.2)" stroke="#ffd166" stroke-width="1.5"/>
+          <!-- Hemisphere on top -->
+          <path d="M25,60 Q25,10 70,10 Q115,10 115,60" fill="rgba(0,212,255,0.15)" stroke="#00d4ff" stroke-width="2"/>
+          <!-- Labels -->
+          <text x="120" y="90" fill="#ffd166" font-size="9" font-family="Arial">h</text>
+          <line x1="115" y1="60" x2="120" y2="60" stroke="#ffd166" stroke-width="1"/>
+          <line x1="115" y1="120" x2="120" y2="120" stroke="#ffd166" stroke-width="1"/>
+          <line x1="120" y1="60" x2="120" y2="120" stroke="#ffd166" stroke-width="1"/>
+          <text x="50" y="38" fill="#00d4ff" font-size="9" font-family="Arial">نصف كرة</text>
+        </svg>
+      </div>
+      <div class="comp-title">🏛️ أسطوانة + نصف كرة</div>
+      <ul class="comp-steps">
+        <li data-step="1">احسب حجم الأسطوانة: π r² h</li>
+        <li data-step="2">احسب حجم نصف الكرة: ²⁄₃ π r³</li>
+        <li data-step="3">اجمع الحجمين معاً</li>
+      </ul>
+      <div class="comp-formula">V = π r² h + ²⁄₃ π r³</div>
+    </div>
+
+    <!-- Shape 2: Cube with hollow sphere -->
+    <div class="composite-card">
+      <div class="comp-visual">
+        <svg width="140" height="160" viewBox="0 0 140 160">
+          <!-- Cube -->
+          <rect x="20" y="40" width="80" height="80" fill="rgba(239,71,111,0.1)" stroke="#ef476f" stroke-width="1.5"/>
+          <line x1="20" y1="40" x2="10" y2="25" stroke="#ef476f" stroke-width="1.5" opacity="0.6"/>
+          <line x1="100" y1="40" x2="90" y2="25" stroke="#ef476f" stroke-width="1.5" opacity="0.6"/>
+          <line x1="100" y1="120" x2="90" y2="105" stroke="#ef476f" stroke-width="1.5" opacity="0.6"/>
+          <line x1="10" y1="25" x2="90" y2="25" stroke="#ef476f" stroke-width="1.5" opacity="0.6"/>
+          <line x1="90" y1="25" x2="90" y2="105" stroke="#ef476f" stroke-width="1.5" opacity="0.6"/>
+          <!-- Hollow sphere inside -->
+          <circle cx="60" cy="80" r="28" fill="rgba(0,0,0,0.5)" stroke="#00d4ff" stroke-width="1.5" stroke-dasharray="4,3"/>
+          <text x="45" y="83" fill="#00d4ff" font-size="9" font-family="Arial">فراغ</text>
+          <text x="105" y="20" fill="#ef476f" font-size="9" font-family="Arial">a</text>
+        </svg>
+      </div>
+      <div class="comp-title">📦 مكعب بداخله كرة مفرغة</div>
+      <ul class="comp-steps">
+        <li data-step="1">احسب حجم المكعب: a³</li>
+        <li data-step="2">احسب حجم الكرة المفرغة: ⁴⁄₃ π r³</li>
+        <li data-step="3">اطرح حجم الكرة من المكعب</li>
+      </ul>
+      <div class="comp-formula">V = a³ − ⁴⁄₃ π r³</div>
+    </div>
+
+    <!-- Shape 3: Hollow hemisphere -->
+    <div class="composite-card">
+      <div class="comp-visual">
+        <svg width="140" height="160" viewBox="0 0 140 160">
+          <!-- Outer hemisphere -->
+          <path d="M15,90 Q15,20 70,20 Q125,20 125,90" fill="rgba(6,214,160,0.12)" stroke="#06d6a0" stroke-width="2"/>
+          <!-- Inner hollow -->
+          <path d="M35,90 Q35,40 70,40 Q105,40 105,90" fill="rgba(0,0,0,0.6)" stroke="#ffd166" stroke-width="1.5" stroke-dasharray="4,3"/>
+          <!-- Base line -->
+          <line x1="15" y1="90" x2="125" y2="90" stroke="#06d6a0" stroke-width="1.5"/>
+          <!-- Ellipse at base -->
+          <ellipse cx="70" cy="90" rx="55" ry="13" fill="rgba(6,214,160,0.1)" stroke="#06d6a0" stroke-width="1.5"/>
+          <!-- Labels -->
+          <text x="72" y="58" fill="#ffd166" font-size="9" font-family="Arial">r داخلي</text>
+          <text x="15" y="50" fill="#06d6a0" font-size="9" font-family="Arial">R خارجي</text>
+          <line x1="70" y1="90" x2="105" y2="90" stroke="#ffd166" stroke-width="1" stroke-dasharray="2,2"/>
+          <line x1="70" y1="90" x2="120" y2="65" stroke="#06d6a0" stroke-width="1" stroke-dasharray="2,2"/>
+        </svg>
+      </div>
+      <div class="comp-title">🌙 نصف كرة مجوّفة</div>
+      <ul class="comp-steps">
+        <li data-step="1">احسب حجم نصف الكرة الخارجي: ²⁄₃ π R³</li>
+        <li data-step="2">احسب حجم الفراغ الداخلي: ²⁄₃ π r³</li>
+        <li data-step="3">اطرح الحجم الداخلي من الخارجي</li>
+      </ul>
+      <div class="comp-formula">V = ²⁄₃ π (R³ − r³)</div>
+    </div>
+
+    <!-- Shape 4: Cone + Hemisphere -->
+    <div class="composite-card">
+      <div class="comp-visual">
+        <svg width="140" height="160" viewBox="0 0 140 160">
+          <!-- Cone pointing down -->
+          <line x1="25" y1="90" x2="70" y2="145" stroke="#7b5ea7" stroke-width="2"/>
+          <line x1="115" y1="90" x2="70" y2="145" stroke="#7b5ea7" stroke-width="2"/>
+          <ellipse cx="70" cy="90" rx="45" ry="12" fill="rgba(123,94,167,0.2)" stroke="#7b5ea7" stroke-width="1.5"/>
+          <!-- Hemisphere on top -->
+          <path d="M25,90 Q25,40 70,40 Q115,40 115,90" fill="rgba(0,212,255,0.15)" stroke="#00d4ff" stroke-width="2"/>
+          <text x="72" y="68" fill="#00d4ff" font-size="9" font-family="Arial">نصف كرة</text>
+          <text x="80" y="115" fill="#7b5ea7" font-size="9" font-family="Arial">مخروط</text>
+        </svg>
+      </div>
+      <div class="comp-title">🍦 مخروط + نصف كرة</div>
+      <ul class="comp-steps">
+        <li data-step="1">احسب حجم المخروط: ⅓ π r² h</li>
+        <li data-step="2">احسب حجم نصف الكرة: ²⁄₃ π r³</li>
+        <li data-step="3">اجمع الحجمين معاً</li>
+      </ul>
+      <div class="comp-formula">V = ⅓ π r² h + ²⁄₃ π r³</div>
+    </div>
+  </div>
+
+  <!-- Composite Calculator -->
+  <div class="calc-box reveal">
+    <div class="calc-title">
+      <div class="icon">🔢</div>
+      حاسبة الأشكال المركبة
+    </div>
+    <div class="input-row" style="margin-bottom:1rem;">
+      <div class="input-group" style="flex:2;">
+        <label>اختر الشكل المركب</label>
+        <select id="compShape" onchange="updateCompInputs()" style="direction:rtl; text-align:right;">
+          <option value="cyl_hemi">أسطوانة + نصف كرة</option>
+          <option value="cube_sphere">مكعب − كرة مفرغة</option>
+          <option value="hollow_hemi">نصف كرة مجوفة</option>
+          <option value="cone_hemi">مخروط + نصف كرة</option>
+        </select>
+      </div>
+    </div>
+    <div id="compInputs" class="input-row">
+      <div class="input-group">
+        <label>نصف القطر r</label>
+        <input type="number" id="compR" placeholder="r" min="0" step="0.1">
+      </div>
+      <div class="input-group">
+        <label>الارتفاع h</label>
+        <input type="number" id="compH" placeholder="h" min="0" step="0.1">
+      </div>
+      <button class="calc-btn" onclick="calculateComp()">احسب ✓</button>
+    </div>
+    <div id="compHollow" style="display:none;" class="input-row">
+      <div class="input-group">
+        <label>نصف القطر الخارجي R</label>
+        <input type="number" id="compBigR" placeholder="R" min="0" step="0.1">
+      </div>
+      <div class="input-group">
+        <label>نصف القطر الداخلي r</label>
+        <input type="number" id="compSmallR" placeholder="r" min="0" step="0.1">
+      </div>
+      <button class="calc-btn" onclick="calculateComp()">احسب ✓</button>
+    </div>
+    <div class="calc-result" id="compResult">
+      <div class="result-item">
+        <div class="r-label">الحجم الكلي</div>
+        <div class="r-val" id="comp-total" style="color:var(--accent);">—</div>
+        <div class="r-unit">وحدة³</div>
+      </div>
+      <div class="result-item">
+        <div class="r-label">الجزء الأول</div>
+        <div class="r-val" id="comp-p1" style="color:var(--mint);">—</div>
+        <div class="r-unit" id="comp-p1-label">—</div>
+      </div>
+      <div class="result-item">
+        <div class="r-label">الجزء الثاني</div>
+        <div class="r-val" id="comp-p2" style="color:var(--gold);">—</div>
+        <div class="r-unit" id="comp-p2-label">—</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Section 4: Quiz -->
+<section id="quiz" style="padding-bottom: 8rem;">
+  <div class="section-label">الاختبار</div>
+  <h2 class="section-title reveal">اختبر فهمك</h2>
+  <p class="section-sub reveal">١٠ أسئلة متنوعة تغطي الكل — الإجابات تُصحَّح تلقائياً مع شرح فوري.</p>
+
+  <div class="quiz-container reveal">
+    <div class="quiz-header">
+      <div class="quiz-progress" id="quizDots"></div>
+      <div class="quiz-score">النقاط: <span id="scoreDisplay">0</span> / <span id="totalDisplay">10</span></div>
+    </div>
+
+    <div id="questionsWrapper">
+      <!-- Questions injected by JS -->
+    </div>
+
+    <div class="quiz-result" id="quizResult">
+      <div class="result-emoji" id="resEmoji">🎉</div>
+      <div class="result-score" id="resFinalScore" style="color:var(--accent);">—</div>
+      <div class="result-msg" id="resMsg">—</div>
+      <button class="restart-btn" onclick="restartQuiz()">🔄 أعد الاختبار</button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div style="font-family:'Tajawal',sans-serif; font-size:1rem; font-weight:700; margin-bottom:0.5rem; color:var(--text);">عالم الأجسام ثلاثية الأبعاد</div>
+  موقع تعليمي تفاعلي لطلاب الرياضيات · π ≈ 3.14159
+</footer>
+
+<script>
+const PI = Math.PI;
+
+// ===== SCROLL REVEAL =====
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+// ===== STICKY NAV =====
+window.addEventListener('scroll', () => {
+  document.getElementById('stickyNav').classList.toggle('visible', window.scrollY > 80);
+});
+
+// ===== SLIDER =====
+const slider = document.getElementById('radiusSlider');
+slider.addEventListener('input', updateSphere);
+
+function updateSphere() {
+  const r = parseFloat(slider.value);
+  document.getElementById('radiusDisplay').textContent = `r = ${r}`;
+  const surface = (4 * PI * r * r).toFixed(2);
+  const volume = ((4/3) * PI * Math.pow(r,3)).toFixed(2);
+  const half = ((2/3) * PI * Math.pow(r,3)).toFixed(2);
+  document.getElementById('surfaceResult').textContent = `A = 4 × π × ${r}² = ${surface} وحدة²`;
+  document.getElementById('volumeResult').textContent = `V = 4/3 × π × ${r}³ = ${volume} وحدة³`;
+  document.getElementById('halfResult').textContent = `V نصف الكرة = 2/3 × π × ${r}³ = ${half} وحدة³`;
+  const size = 80 + r * 6;
+  const sphere = document.getElementById('mainSphere');
+  sphere.style.width = size + 'px';
+  sphere.style.height = size + 'px';
+}
+
+// ===== SPHERE CALCULATOR =====
+function calculate() {
+  const r = parseFloat(document.getElementById('calcR').value);
+  const unit = document.getElementById('calcUnit').value;
+  if (!r || r <= 0) { alert('أدخل نصف قطر صحيح'); return; }
+  const surface = (4 * PI * r * r).toFixed(3);
+  const volume = ((4/3) * PI * Math.pow(r,3)).toFixed(3);
+  const half = ((2/3) * PI * Math.pow(r,3)).toFixed(3);
+  document.getElementById('res-surface').textContent = surface;
+  document.getElementById('res-surface-u').textContent = `${unit}²`;
+  document.getElementById('res-vol').textContent = volume;
+  document.getElementById('res-vol-u').textContent = `${unit}³`;
+  document.getElementById('res-half').textContent = half;
+  document.getElementById('res-half-u').textContent = `${unit}³`;
+  document.getElementById('calcResult').classList.add('show');
+}
+
+// ===== COMPOSITE CALCULATOR =====
+function updateCompInputs() {
+  const shape = document.getElementById('compShape').value;
+  const isHollow = shape === 'hollow_hemi';
+  document.getElementById('compInputs').style.display = isHollow ? 'none' : 'flex';
+  document.getElementById('compHollow').style.display = isHollow ? 'flex' : 'none';
+  document.getElementById('compResult').classList.remove('show');
+}
+
+function calculateComp() {
+  const shape = document.getElementById('compShape').value;
+  let total, p1, p2, p1label, p2label;
+
+  if (shape === 'hollow_hemi') {
+    const R = parseFloat(document.getElementById('compBigR').value);
+    const r = parseFloat(document.getElementById('compSmallR').value);
+    if (!R || !r || R <= 0 || r <= 0 || r >= R) { alert('تأكد أن R > r'); return; }
+    p1 = ((2/3)*PI*Math.pow(R,3)).toFixed(3);
+    p2 = ((2/3)*PI*Math.pow(r,3)).toFixed(3);
+    total = ((2/3)*PI*(Math.pow(R,3)-Math.pow(r,3))).toFixed(3);
+    p1label = 'نصف كرة خارجي وحدة³';
+    p2label = 'فراغ داخلي وحدة³';
+  } else {
+    const r = parseFloat(document.getElementById('compR').value);
+    const h = parseFloat(document.getElementById('compH').value);
+    if (!r || r <= 0) { alert('أدخل نصف قطر صحيح'); return; }
+    if (shape === 'cube_sphere') {
+      const a = h || r;
+      p1 = (a*a*a).toFixed(3);
+      p2 = ((4/3)*PI*Math.pow(r,3)).toFixed(3);
+      total = (parseFloat(p1) - parseFloat(p2)).toFixed(3);
+      p1label = 'المكعب وحدة³';
+      p2label = 'الكرة المفرغة وحدة³';
+    } else if (shape === 'cyl_hemi') {
+      if (!h || h <= 0) { alert('أدخل الارتفاع'); return; }
+      p1 = (PI*r*r*h).toFixed(3);
+      p2 = ((2/3)*PI*Math.pow(r,3)).toFixed(3);
+      total = (parseFloat(p1) + parseFloat(p2)).toFixed(3);
+      p1label = 'الأسطوانة وحدة³';
+      p2label = 'نصف الكرة وحدة³';
+    } else if (shape === 'cone_hemi') {
+      if (!h || h <= 0) { alert('أدخل الارتفاع'); return; }
+      p1 = ((1/3)*PI*r*r*h).toFixed(3);
+      p2 = ((2/3)*PI*Math.pow(r,3)).toFixed(3);
+      total = (parseFloat(p1) + parseFloat(p2)).toFixed(3);
+      p1label = 'المخروط وحدة³';
+      p2label = 'نصف الكرة وحدة³';
+    }
+  }
+
+  document.getElementById('comp-total').textContent = total;
+  document.getElementById('comp-p1').textContent = p1;
+  document.getElementById('comp-p1-label').textContent = p1label;
+  document.getElementById('comp-p2').textContent = p2;
+  document.getElementById('comp-p2-label').textContent = p2label;
+  document.getElementById('compResult').classList.add('show');
+}
+
+// ===== QUIZ =====
+const questions = [
+  {
+    q: "ما قانون حجم الكرة إذا كان نصف قطرها r؟",
+    hint: "V = ?",
+    opts: ["V = π r³", "V = ⁴⁄₃ π r³", "V = ⅔ π r³", "V = 4π r²"],
+    ans: 1,
+    exp: "✅ صحيح! حجم الكرة = ⁴⁄₃ π r³"
+  },
+  {
+    q: "كرة نصف قطرها 3 سم، ما مساحة سطحها؟ (π ≈ 3.14)",
+    hint: "A = 4πr²",
+    opts: ["28.26 سم²", "113.04 سم²", "56.52 سم²", "339.12 سم²"],
+    ans: 1,
+    exp: "✅ A = 4 × 3.14 × 9 = 113.04 سم²"
+  },
+  {
+    q: "كرة نصف قطرها 6 سم، ما حجم نصف هذه الكرة؟ (π ≈ 3.14)",
+    hint: "V نصف الكرة = ²⁄₃ π r³",
+    opts: ["904.32 سم³", "452.16 سم³", "678.24 سم³", "226.08 سم³"],
+    ans: 1,
+    exp: "✅ V = ²⁄₃ × 3.14 × 216 = 452.16 سم³"
+  },
+  {
+    q: "أسطوانة نصف قطرها 4 سم وعلوها 10 سم، وعلى رأسها نصف كرة بنفس نصف القطر. ما الحجم الكلي؟ (π ≈ 3.14)",
+    hint: "V = πr²h + ²⁄₃πr³",
+    opts: ["502.4 سم³", "636.7 سم³", "536.37 سم³", "452.16 سم³"],
+    ans: 2,
+    exp: "✅ V أسطوانة = 3.14×16×10=502.4، V نصف كرة = ²⁄₃×3.14×64=133.97، المجموع = 536.37 سم³"
+  },
+  {
+    q: "مكعب طول ضلعه 10 سم بداخله كرة مفرغة نصف قطرها 4 سم. ما الحجم المتبقي؟ (π ≈ 3.14)",
+    hint: "V = a³ − ⁴⁄₃πr³",
+    opts: ["1000 سم³", "800 سم³", "732.91 سم³", "867.09 سم³"],
+    ans: 3,
+    exp: "✅ V مكعب=1000، V كرة=³⁄₄×3.14×64=268.08(تقريبًا)، المتبقي=1000−268.08≈731.9 سم³ ≈ 732.91"
+  },
+  {
+    q: "ما الذي يُميز الكرة عن باقي الأجسام ثلاثية الأبعاد؟",
+    hint: "فكّر في شكلها من كل اتجاه",
+    opts: ["لها ستة أوجه مستوية", "جميع نقاطها تبعد مسافة متساوية عن المركز", "لها أربعة أوجه مثلثية", "قاعدتها دائرية فقط"],
+    ans: 1,
+    exp: "✅ الكرة هي المجموعة الكاملة من النقاط المتساوية البعد عن المركز في الفضاء ثلاثي الأبعاد."
+  },
+  {
+    q: "نصف كرة مجوّفة نصف قطرها الخارجي 6 سم والداخلي 4 سم. ما حجمها؟ (π ≈ 3.14)",
+    hint: "V = ²⁄₃π(R³ − r³)",
+    opts: ["552.64 سم³", "369.5 سم³", "184.75 سم³", "276.32 سم³"],
+    ans: 2,
+    exp: "✅ V = ²⁄₃×3.14×(216−64) = ²⁄₃×3.14×152 ≈ 184.75×2 = 369.5 سم³"
+  },
+  {
+    q: "مخروط نصف قطره 3 سم وارتفاعه 4 سم، وعلى قاعدته نصف كرة نصف قطرها 3 سم. ما الحجم الكلي؟ (π ≈ 3.14)",
+    hint: "V = ⅓πr²h + ²⁄₃πr³",
+    opts: ["94.2 سم³", "150.72 سم³", "56.52 سم³", "113.04 سم³"],
+    ans: 0,
+    exp: "✅ V مخروط = ⅓×3.14×9×4=37.68، V نصف كرة = ²⁄₃×3.14×27=56.52، المجموع = 94.2 سم³"
+  },
+  {
+    q: "إذا ضاعف نصف قطر كرة، كيف يتغير حجمها؟",
+    hint: "V = ⁴⁄₃πr³ — ماذا يحدث حين r → 2r ؟",
+    opts: ["يتضاعف", "يتضاعف أربع مرات", "يتضاعف ثماني مرات", "يزيد النصف"],
+    ans: 2,
+    exp: "✅ الحجم يتناسب مع r³، فإذا ضاعف r أصبح (2r)³ = 8r³ أي يتضاعف الحجم 8 مرات!"
+  },
+  {
+    q: "كرة حجمها 904.32 سم³. ما نصف قطرها؟ (π ≈ 3.14)",
+    hint: "r³ = 3V ÷ 4π",
+    opts: ["r = 4 سم", "r = 5 سم", "r = 6 سم", "r = 7 سم"],
+    ans: 2,
+    exp: "✅ r³ = 3×904.32 ÷ (4×3.14) = 216 → r = ³√216 = 6 سم"
+  }
+];
+
+let current = 0, score = 0;
+const dots = document.getElementById('quizDots');
+const wrapper = document.getElementById('questionsWrapper');
+
+function buildQuiz() {
+  dots.innerHTML = '';
+  wrapper.innerHTML = '';
+  questions.forEach((q, i) => {
+    const dot = document.createElement('div');
+    dot.className = 'q-dot' + (i === 0 ? ' current' : '');
+    dot.id = `dot${i}`;
+    dots.appendChild(dot);
+
+    const card = document.createElement('div');
+    card.className = 'question-card' + (i === 0 ? ' active' : '');
+    card.id = `q${i}`;
+    card.innerHTML = `
+      <div class="q-num">سؤال ${i+1} من ${questions.length}</div>
+      <div class="q-text">${q.q}</div>
+      <div class="q-hint">${q.hint}</div>
+      <div class="options-grid">
+        ${q.opts.map((opt, j) => `<button class="option-btn" onclick="answer(${i},${j})">${opt}</button>`).join('')}
+      </div>
+      <div class="feedback-box" id="fb${i}"></div>
+      <button class="next-btn" id="next${i}" onclick="nextQuestion(${i})">${i < questions.length-1 ? 'السؤال التالي ←' : 'عرض النتيجة 🏁'}</button>
+    `;
+    wrapper.appendChild(card);
+  });
+  document.getElementById('scoreDisplay').textContent = '0';
+  document.getElementById('totalDisplay').textContent = questions.length;
+}
+
+function answer(qIdx, optIdx) {
+  const btns = document.querySelectorAll(`#q${qIdx} .option-btn`);
+  btns.forEach(b => b.disabled = true);
+
+  const correct = questions[qIdx].ans;
+  const fb = document.getElementById(`fb${qIdx}`);
+
+  if (optIdx === correct) {
+    btns[optIdx].classList.add('correct');
+    fb.className = 'feedback-box show correct';
+    fb.textContent = questions[qIdx].exp;
+    score++;
+    document.getElementById('scoreDisplay').textContent = score;
+    document.getElementById(`dot${qIdx}`).classList.add('done');
+  } else {
+    btns[optIdx].classList.add('wrong');
+    btns[correct].classList.add('correct');
+    fb.className = 'feedback-box show wrong';
+    fb.textContent = `❌ الإجابة الصحيحة: ${questions[qIdx].opts[correct]} | ${questions[qIdx].exp}`;
+    document.getElementById(`dot${qIdx}`).classList.add('wrong');
+  }
+  document.getElementById(`next${qIdx}`).classList.add('show');
+}
+
+function nextQuestion(i) {
+  document.getElementById(`q${i}`).classList.remove('active');
+  document.getElementById(`dot${i}`).classList.remove('current');
+  if (i + 1 < questions.length) {
+    document.getElementById(`q${i+1}`).classList.add('active');
+    document.getElementById(`dot${i+1}`).classList.add('current');
+    current = i + 1;
+  } else {
+    showResult();
+  }
+}
+
+function showResult() {
+  wrapper.style.display = 'none';
+  dots.style.display = 'none';
+  const res = document.getElementById('quizResult');
+  res.classList.add('show');
+  const pct = (score / questions.length) * 100;
+  let emoji, msg;
+  if (pct === 100) { emoji = '🏆'; msg = 'ممتاز! أنت متقن تماماً لهذه المادة. استمر بهذا المستوى الرائع!'; }
+  else if (pct >= 70) { emoji = '🌟'; msg = `أحسنت! حصلت على ${score} من ${questions.length}. راجع الأسئلة التي أخطأت فيها وستصل للكمال.`; }
+  else if (pct >= 50) { emoji = '📚'; msg = `جيد! حصلت على ${score} من ${questions.length}. أعد قراءة شرح الكرة والأشكال المركبة ثم أعد المحاولة.`; }
+  else { emoji = '💪'; msg = `حصلت على ${score} من ${questions.length}. لا تستسلم! راجع الموقع من البداية وأعد الاختبار — أنت تستطيع!`; }
+  document.getElementById('resEmoji').textContent = emoji;
+  document.getElementById('resFinalScore').textContent = `${score} / ${questions.length}`;
+  document.getElementById('resMsg').textContent = msg;
+}
+
+function restartQuiz() {
+  score = 0; current = 0;
+  document.getElementById('quizResult').classList.remove('show');
+  document.getElementById('questionsWrapper').style.display = '';
+  document.getElementById('quizDots').style.display = '';
+  buildQuiz();
+}
+
+// ===== INIT =====
+buildQuiz();
+updateSphere();
+</script>
+</body>
+</html>
